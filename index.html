@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroPass — Цифровой паспорт КРС</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" data-page="home">
+      <span class="brand-mark">A</span>
+      <span><strong>AGRO<span>PASS</span></strong><small>ЦИФРОВОЙ ПАСПОРТ КРС</small></span>
+    </a>
+
+    <nav class="nav">
+      <button class="nav-item active" data-page="home"><span>⌂</span>Главная</button>
+      <button class="nav-item" data-page="registry"><span>▦</span>Реестр животных</button>
+      <button class="nav-item" data-page="passport"><span>◫</span>Цифровой паспорт</button>
+      <button class="nav-item" data-page="veterinary"><span>✚</span>Ветеринария</button>
+      <button class="nav-item" data-page="add"><span>＋</span>Добавить животное</button>
+      <button class="nav-item" data-page="import"><span>⇧</span>Импорт Excel</button>
+    </nav>
+
+    <div class="sidebar-location">
+      МОЛОЧНОЕ ЖИВОТНОВОДСТВО
+      <strong>Северо-Казахстанская область</strong>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Меню">☰</button>
+      <div>
+        <h1 id="pageTitle">Главная панель</h1>
+        <p id="pageSubtitle">Обзор поголовья и состояния молочного комплекса</p>
+      </div>
+      <div class="profile"><span class="profile-avatar">АК</span><div><strong>Администратор</strong><small>AgroPass</small></div></div>
+    </header>
+
+    <section id="home" class="page active">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">AGROPASS / СИСТЕМА УПРАВЛЕНИЯ СТАДОМ</span>
+          <h2>Единая цифровая история<br>каждого животного</h2>
+        </div>
+        <div class="hero-badge">● Система работает</div>
+      </div>
+
+      <div class="metrics">
+        <article class="metric"><span class="metric-icon blue">♞</span><div><small>Всего животных</small><strong id="totalAnimals">0</strong></div></article>
+        <article class="metric"><span class="metric-icon green">●</span><div><small>В стаде</small><strong id="inHerd">0</strong></div></article>
+        <article class="metric"><span class="metric-icon amber">↓</span><div><small>Выбыло</small><strong id="departed">0</strong></div></article>
+        <article class="metric"><span class="metric-icon violet">◈</span><div><small>Групп</small><strong id="groupsCount">0</strong></div></article>
+      </div>
+
+      <div class="home-grid">
+        <article class="panel">
+          <div class="panel-heading"><div><span class="eyebrow">ПОСЛЕДНИЕ ЗАПИСИ</span><h3>Животные</h3></div><button class="text-button" data-page="registry">Все животные →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>ИНВ. №</th><th>Кличка</th><th>Порода</th><th>Группа</th><th>Статус</th></tr></thead><tbody id="recentTable"></tbody></table></div>
+        </article>
+        <article class="panel quick-panel">
+          <div class="panel-heading"><div><span class="eyebrow">БЫСТРЫЕ ДЕЙСТВИЯ</span><h3>Управление</h3></div></div>
+          <button class="quick-action primary" data-page="add"><span>＋</span><div><strong>Добавить животное</strong><small>Создать новую карточку</small></div><b>→</b></button>
+          <button class="quick-action" data-page="registry"><span>▦</span><div><strong>Открыть реестр</strong><small>Поиск и фильтрация</small></div><b>→</b></button>
+          <button class="quick-action" data-page="import"><span>⇧</span><div><strong>Импорт данных</strong><small>Загрузить Excel-файл</small></div><b>→</b></button>
+        </article>
+      </div>
+    </section>
+
+    <section id="registry" class="page">
+      <div class="toolbar">
+        <label class="search"><span>⌕</span><input id="animalSearch" placeholder="Поиск по номеру или кличке"></label>
+        <select id="groupFilter"><option value="">Все группы</option></select>
+        <select id="statusFilter"><option value="">Все статусы</option></select>
+      </div>
+      <article class="panel"><div class="panel-heading"><div><span class="eyebrow">РЕЕСТР ПОГОЛОВЬЯ</span><h3 id="registryCount">Животные</h3></div></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Инвентарный №</th><th>Кличка</th><th>Пол</th><th>Порода</th><th>Группа</th><th>Статус</th><th></th></tr></thead><tbody id="registryTable"></tbody></table></div></article>
+    </section>
+
+    <section id="passport" class="page">
+      <div class="passport-layout">
+        <aside class="passport-list panel"><div class="panel-heading"><div><span class="eyebrow">СПИСОК ЖИВОТНЫХ</span><h3>Выберите животное</h3></div></div><div id="passportList"></div></aside>
+        <article class="passport-content panel" id="passportContent"></article>
+      </div>
+    </section>
+
+    <section id="veterinary" class="page">
+      <article class="panel"><div class="panel-heading"><div><span class="eyebrow">ВЕТЕРИНАРНЫЙ ЖУРНАЛ</span><h3>История обслуживаний</h3></div></div><div class="table-wrap"><table><thead><tr><th>Дата</th><th>Животное</th><th>Диагноз</th><th>Препарат</th><th>Доза</th><th>Ветеринар</th></tr></thead><tbody id="vetTable"></tbody></table></div></article>
+    </section>
+
+    <section id="add" class="page">
+      <form class="panel form-panel" id="animalForm">
+        <div class="panel-heading"><div><span class="eyebrow">НОВАЯ КАРТОЧКА</span><h3>Добавить животное</h3></div></div>
+        <h4>Основные сведения</h4>
+        <div class="form-grid">
+          <label>Инвентарный номер *<input name="inventory_number" required placeholder="Например, 1047"></label>
+          <label>ИИНЖ *<input name="iinzh" required placeholder="ИНЖ животного"></label>
+          <label>Кличка<input name="nickname" placeholder="Например, Звёздочка"></label>
+          <label>Пол<select name="sex"><option>Корова</option><option>Бык</option><option>Тёлка</option><option>Бычок</option></select></label>
+          <label>Порода *<input name="breed" required placeholder="Голштинская"></label>
+          <label>Дата рождения<input name="birth_date" type="date"></label>
+        </div>
+        <h4>Происхождение и содержание</h4>
+        <div class="form-grid">
+          <label>Мать<input name="mother" placeholder="Кличка или номер"></label>
+          <label>Отец<input name="father" placeholder="Кличка или номер"></label>
+          <label>Происхождение<input name="origin" placeholder="Хозяйство"></label>
+          <label>Группа *<input name="group_name" required placeholder="Например, Корова 1 лактация"></label>
+          <label>Статус *<select name="status"><option>В стаде</option><option>На лечении</option><option>Наблюдение</option><option>Выбыло</option></select></label>
+          <label>Примечание<input name="note" placeholder="Дополнительные сведения"></label>
+        </div>
+        <div class="form-actions"><button type="reset" class="secondary-button">Очистить</button><button type="submit" class="primary-button">Сохранить животное</button></div>
+      </form>
+    </section>
+
+    <section id="import" class="page">
+      <article class="panel import-panel">
+        <div class="import-icon">⇧</div><h3>Импорт Excel</h3><p>Загрузите файл <strong>.xlsx</strong> для предварительного просмотра</p>
+        <label class="upload"><input type="file" id="excelFile" accept=".xlsx,.xls"><span>Выбрать Excel-файл</span></label>
+        <div id="importResult"></div>
+      </article>
+    </section>
+
+    <footer>AGROPASS · Цифровой паспорт КРС · Северо-Казахстанская область</footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
